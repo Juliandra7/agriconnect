@@ -45,7 +45,7 @@
                     <div class="bg-gradient-to-b from-emerald-50/20 via-white to-white rounded-[2rem] border border-emerald-100/40 shadow-xs hover:shadow-md hover:border-emerald-200/50 transition-all duration-300 flex flex-col overflow-hidden group">
                         
                         <div class="relative h-44 w-full bg-slate-50 overflow-hidden">
-                            <img src="{{ asset('uploads/' . $lahan->foto_lahan) }}" alt="{{ $lahan->komoditas }}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
+                            <img src="{{ \App\Support\UploadedImage::url($lahan->foto_lahan) }}" alt="{{ $lahan->komoditas }}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
                             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-white/90"></div>
                             
                             <div class="absolute top-4 right-4 z-10">

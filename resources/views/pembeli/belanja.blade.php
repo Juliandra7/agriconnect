@@ -78,8 +78,8 @@
                             
                             {{-- Foto Produk --}}
                             <div class="w-full h-36 md:h-40 bg-slate-50 rounded-[1.5rem] overflow-hidden mb-3 shrink-0 relative">
-                                @if($row->foto_produk)
-                                    <img src="{{ asset('uploads/' . $row->foto_produk) }}" alt="{{ $row->nama_produk }}" 
+                                @if($fotoProdukUrl = \App\Support\UploadedImage::url($row->foto_produk))
+                                    <img src="{{ $fotoProdukUrl }}" alt="{{ $row->nama_produk }}"
                                          class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                 @else
                                     <div class="w-full h-full flex flex-col items-center justify-center text-slate-300 gap-1">

@@ -46,8 +46,8 @@
                 
                 <div>
                     <div class="relative mb-4 group overflow-hidden rounded-2xl">
-                        @if(!empty($row->foto_lahan))
-                            <img src="{{ asset('uploads/' . $row->foto_lahan) }}" 
+                        @if($fotoLahanUrl = \App\Support\UploadedImage::url($row->foto_lahan))
+                            <img src="{{ $fotoLahanUrl }}"
                                  class="w-full h-44 object-cover transition group-hover:scale-102 duration-200">
                         @else
                             <div class="w-full h-44 bg-gray-100 flex flex-col items-center justify-center text-gray-400 gap-1">

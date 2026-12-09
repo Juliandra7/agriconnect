@@ -57,9 +57,9 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Manajemen Foto Lahan</label>
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
-                            @if(!empty($lahan->foto_lahan) && Storage::disk('public')->exists($lahan->foto_lahan))
+                            @if($fotoLahanUrl = \App\Support\UploadedImage::url($lahan->foto_lahan))
                                 <div class="relative group shrink-0">
-                                    <img src="{{ asset('storage/' . $lahan->foto_lahan) }}" alt="Foto Lahan Saat Ini" class="h-24 w-36 object-cover rounded-xl border bg-white shadow-sm transition group-hover:scale-105 duration-200">
+                                    <img src="{{ $fotoLahanUrl }}" alt="Foto Lahan Saat Ini" class="h-24 w-36 object-cover rounded-xl border bg-white shadow-sm transition group-hover:scale-105 duration-200">
                                 </div>
                             @else
                                 <div class="h-24 w-36 bg-gray-200 rounded-xl flex items-center justify-center text-xs text-gray-400 font-medium shrink-0">Belum ada foto</div>

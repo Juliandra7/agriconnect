@@ -48,8 +48,8 @@
                         <div class="bg-white rounded-[2rem] border border-emerald-100/30 shadow-xs hover:shadow-md hover:border-emerald-200/50 transition-all duration-300 overflow-hidden flex flex-col group">
 
                             <div class="h-44 bg-slate-100 relative overflow-hidden shrink-0">
-                                @if(!empty($row->foto_produk))
-                                    <img src="{{ asset('storage/' . $row->foto_produk) }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="{{ $row->nama_produk }}">
+                                @if($fotoProdukUrl = \App\Support\UploadedImage::url($row->foto_produk))
+                                    <img src="{{ $fotoProdukUrl }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="{{ $row->nama_produk }}">
                                 @else
                                     <div class="flex flex-col items-center justify-center h-full text-slate-300 gap-2">
                                         <svg class="w-10 h-10 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.375A1.5 1.5 0 001.875 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path></svg>

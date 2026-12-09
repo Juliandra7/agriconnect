@@ -12,10 +12,8 @@ class User extends Authenticatable
 
     protected $table = 'users';
 
-    // TAMBAHKAN BARIS INI untuk mematikan fitur otomatis created_at / updated_at
-    public $timestamps = false;
-
     protected $fillable = [
+        'name',
         'nama_lengkap',
         'email',
         'password',

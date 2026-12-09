@@ -31,6 +31,7 @@ class AuthController extends Controller
 
         // 3. Masukkan data ke dalam database melalui Model User
         User::create([
+            'name'              => $request->nama_lengkap,
             'nama_lengkap'      => $request->nama_lengkap, 
             'email'             => $request->email,
             'password'          => Hash::make($request->password), 

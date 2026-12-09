@@ -76,9 +76,9 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Manajemen Foto Produk</label>
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
-                            @if(!empty($produk->foto_produk) && file_exists(public_path('uploads/' . $produk->foto_produk)))
+                            @if($fotoProdukUrl = \App\Support\UploadedImage::url($produk->foto_produk))
                                 <div class="relative group shrink-0">
-                                    <img src="{{ asset('uploads/' . $produk->foto_produk) }}" alt="Foto Produk Sekarang" class="h-20 w-20 object-cover rounded-xl border bg-white shadow-sm transition group-hover:scale-105 duration-200">
+                                    <img src="{{ $fotoProdukUrl }}" alt="Foto Produk Sekarang" class="h-20 w-20 object-cover rounded-xl border bg-white shadow-sm transition group-hover:scale-105 duration-200">
                                 </div>
                             @else
                                 <div class="h-20 w-20 bg-gray-200 rounded-xl flex items-center justify-center text-xs text-gray-400 font-medium shrink-0">Belum ada foto</div>

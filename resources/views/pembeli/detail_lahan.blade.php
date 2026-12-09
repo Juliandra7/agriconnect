@@ -26,8 +26,7 @@
 
         <div class="bg-white p-6 rounded shadow">
 
-            {{-- DETEKSI PATH GAMBAR FLEKSIBEL --}}
-            <img src="{{ Str::startsWith($data->foto_lahan, ['http://', 'https://']) ? $data->foto_lahan : (Str::startsWith($data->foto_lahan, 'uploads/') ? asset($data->foto_lahan) : (Str::startsWith($data->foto_lahan, 'uploads/') ? asset($data->foto_lahan) : asset('uploads/' . $data->foto_lahan))) }}" 
+            <img src="{{ \App\Support\UploadedImage::url($data->foto_lahan) }}"
                  class="w-full h-60 object-cover rounded mb-4">
 
             <h2 class="text-xl font-bold">{{ $data->komoditas }}</h2>

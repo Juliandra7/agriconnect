@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Petani;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB; // Menggunakan DB Query Builder
+use App\Support\UploadedImage;
 
 class LahanController extends Controller
 {
@@ -62,12 +62,7 @@ class LahanController extends Controller
         // 2. PROSES UPLOAD FOTO
         $foto_lahan = null;
         if ($request->hasFile('foto_lahan')) {
-            $file = $request->file('foto_lahan');
-            $nama_file_baru = time() . '_' . Auth::id() . '.' . $file->getClientOriginalExtension();
-            
-            // Pindahkan langsung ke folder public/uploads agar gampang diakses
-            $file->move(public_path('uploads'), $nama_file_baru);
-            $foto_lahan = $nama_file_baru;
+            $foto_lahan = UploadedImage::store($request->file('foto_lahan'));
         }
 
         // 3. SKEMA CHECKBOX BISA NEGO
@@ -152,17 +147,7 @@ class LahanController extends Controller
 
         // 3. PROSES DATA FOTO JIKA ADA PERUBAHAN
         if ($request->hasFile('foto_lahan')) {
-            // Hapus foto lama dari folder public/uploads jika berkas fisiknya ada
-            $pathFotoLama = public_path('uploads/' . $lahan->foto_lahan);
-            if ($lahan->foto_lahan && File::exists($pathFotoLama)) {
-                File::delete($pathFotoLama);
-            }
-
-            // Upload foto baru
-            $file = $request->file('foto_lahan');
-            $nama_file_baru = time() . '_edit_' . Auth::id() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads'), $nama_file_baru);
-            $foto_lahan = $nama_file_baru;
+            $foto_lahan = UploadedImage::store($request->file('foto_lahan'));
         }
 
         $bisa_nego = $request->has('bisa_nego') ? 1 : 0;
@@ -183,6 +168,10 @@ class LahanController extends Controller
                 'deskripsi'      => $request->input('deskripsi'),
                 'foto_lahan'     => $foto_lahan,
             ]);
+
+        if ($request->hasFile('foto_lahan')) {
+            UploadedImage::delete($lahan->foto_lahan);
+        }
 
         return redirect()->back()->with('success', '✨ Perubahan data lahan berhasil disimpan!');
     }
@@ -229,10 +218,7 @@ class LahanController extends Controller
             abort(404, 'Lahan tidak ditemukan.');
         }
 
-        $pathFoto = public_path('uploads/' . $lahan->foto_lahan);
-        if ($lahan->foto_lahan && File::exists($pathFoto)) {
-            File::delete($pathFoto);
-        }
+        UploadedImage::delete($lahan->foto_lahan);
 
         DB::table('lahan')->where('id', $id)->delete();
 

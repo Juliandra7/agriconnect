@@ -60,9 +60,8 @@
                     <div class="bg-white rounded-[2rem] border border-emerald-100/20 shadow-xs overflow-hidden flex flex-col hover:shadow-md group transition duration-300">
                         
                         <div class="relative h-44 w-full bg-slate-100 overflow-hidden shrink-0">
-                            @if($row->foto_lahan)
-                                {{-- PERBAIKAN: Menangani fleksibilitas deteksi path gambar (uploads/) secara otomatis tanpa mengubah unsur --}}
-                                <img src="{{ Str::startsWith($row->foto_lahan, ['http://', 'https://']) ? $row->foto_lahan : (Str::startsWith($row->foto_lahan, 'uploads/') ? asset($row->foto_lahan) : (Str::startsWith($row->foto_lahan, 'uploads/') ? asset($row->foto_lahan) : asset('uploads/' . $row->foto_lahan))) }}" 
+                            @if($fotoLahanUrl = \App\Support\UploadedImage::url($row->foto_lahan))
+                                <img src="{{ $fotoLahanUrl }}"
                                      alt="{{ $row->komoditas }}" 
                                      class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             @else

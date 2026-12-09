@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
+use App\Support\UploadedImage;
 
 class ProdukController extends Controller
 {
@@ -67,9 +67,7 @@ class ProdukController extends Controller
 
             // Proses upload file ke disk public jika file dikirimkan
             if ($request->hasFile('foto_produk')) {
-                $file = $request->file('foto_produk');
-                // Otomatis disimpan ke folder: storage/app/public/uploads dengan nama acak yang aman
-                $foto_path = $file->store('uploads', 'public');
+                $foto_path = UploadedImage::store($request->file('foto_produk'));
             }
 
             // Memasukkan data ke tabel produk menggunakan Query Builder
@@ -156,14 +154,7 @@ class ProdukController extends Controller
 
             // 3. PROSES PENGGANTIAN FOTO JIKA ADA FILE BARU YANG DIUNGGAH
             if ($request->hasFile('foto_produk')) {
-                // Hapus berkas gambar lama dari penyimpanan storage fisik jika ada
-                if (!empty($produk->foto_produk) && Storage::disk('public')->exists($produk->foto_produk)) {
-                    Storage::disk('public')->delete($produk->foto_produk);
-                }
-
-                // Upload berkas gambar baru ke folder storage/app/public/uploads
-                $file = $request->file('foto_produk');
-                $foto_path = $file->store('uploads', 'public');
+                $foto_path = UploadedImage::store($request->file('foto_produk'));
             }
 
             // 4. OPERASI UPDATE DATA MENGGUNAKAN QUERY BUILDER
@@ -179,6 +170,10 @@ class ProdukController extends Controller
                     'foto_produk' => $foto_path,
                     'deskripsi'   => trim($request->deskripsi),
                 ]);
+
+            if ($request->hasFile('foto_produk')) {
+                UploadedImage::delete($produk->foto_produk);
+            }
 
             return redirect('/produk-saya')->with('success', '✨ Data produk berhasil diperbarui!');
 
@@ -206,9 +201,7 @@ class ProdukController extends Controller
         }
 
         // Hapus file foto produk secara fisik jika filenya terdeteksi ada di directory storage
-        if (!empty($produk->foto_produk) && Storage::disk('public')->exists($produk->foto_produk)) {
-            Storage::disk('public')->delete($produk->foto_produk);
-        }
+        UploadedImage::delete($produk->foto_produk);
 
         // Hapus data dari tabel database
         $deleted = DB::table('produk')->where('id', $id)->delete();

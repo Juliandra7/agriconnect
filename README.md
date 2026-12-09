@@ -7,6 +7,16 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## AgriConnect deployment
+
+On EthioDeploy, configure the start command as:
+
+```sh
+php artisan migrate --force && php artisan storage:link --force && php artisan db:seed --force && ethiodeploy-start
+```
+
+The seeder creates an administrator only when `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set; use a password of at least 12 characters. Uploaded images use the public disk by default. Local instance storage may be cleared when a deployment is replaced, so persistent images require an S3-compatible bucket configured with `FILESYSTEM_DISK=s3` and the `AWS_*` environment variables. No paid storage is enabled automatically.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

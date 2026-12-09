@@ -41,6 +41,7 @@ class RegisterController extends Controller
 
         // 3. Simpan data user ke database menggunakan Eloquent Model
         User::create([
+            'name'              => $request->nama_lengkap,
             'nama_lengkap'      => $request->nama_lengkap, 
             'email'             => $request->email,
             'password'          => Hash::make($request->password), // Enkripsi se-aman standar bcrypt laravel
