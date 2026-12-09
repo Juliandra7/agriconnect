@@ -1,0 +1,16 @@
+[phases.setup]
+nixPkgs = ["php83", "php83Packages.composer", "nodejs_22"]
+
+[phases.install]
+dependsOn = ["setup"]
+cmds = [
+  "composer install --no-dev --optimize-autoloader --no-interaction",
+  "npm ci"
+]
+
+[phases.build]
+dependsOn = ["install"]
+cmds = ["npm run build"]
+
+[start]
+cmd = "php artisan optimize && php artisan serve --host=0.0.0.0 --port=$PORT"
