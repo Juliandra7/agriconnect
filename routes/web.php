@@ -51,8 +51,8 @@ Route::middleware(['auth', 'role:Pembeli'])->prefix('pembeli')->name('pembeli.')
     // Route Dashboard & Lahan
     Route::get('/dashboard', [PembeliController::class, 'dashboard'])->name('dashboard');
     Route::get('/cari-lahan', [PembeliController::class, 'cariLahan'])->name('cari-lahan');
-    Route::get('/lahan/{id}', [PembeliController::class, 'detailLahan'])->name('detail-lahan');
-    Route::post('/lahan/{id}/minat', [PembeliController::class, 'prosesAjukanMinat'])->name('proses-minat');
+    Route::get('/lahan/{id}', [PembeliController::class, 'detailLahan'])->name('lahan.detail');
+    Route::post('/lahan/{id}/minat', [PembeliController::class, 'prosesAjukanMinat'])->name('lahan.proses-minat');
     Route::get('/status-minat', [PembeliController::class, 'statusMinat'])->name('status-minat');
 
     // Route Pasar Hasil Panen (Belanja)
@@ -73,10 +73,10 @@ Route::middleware(['auth', 'role:Pembeli'])->prefix('pembeli')->name('pembeli.')
 Route::middleware(['auth', 'role:Pembeli'])->group(function () {
     
     // Halaman Pasar / Belanja Produk
-    Route::get('/belanja', [PembeliController::class, 'indexBelanja'])->name('pembeli.belanja');
+    Route::get('/belanja', [PembeliController::class, 'indexBelanja'])->name('pembeli.belanja.alias');
     
     // Proses Tambah ke Keranjang Belanja
-    Route::post('/keranjang/add', [PembeliController::class, 'addToCart'])->name('pembeli.keranjang.add');
+    Route::post('/keranjang/add', [PembeliController::class, 'addToCart'])->name('pembeli.keranjang.add.alias');
 
 });
 
