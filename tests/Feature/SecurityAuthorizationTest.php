@@ -49,4 +49,20 @@ class SecurityAuthorizationTest extends TestCase
     {
         $this->get('/logout')->assertMethodNotAllowed();
     }
+
+    public function test_logout_invalidates_session_and_prevents_authenticated_page_caching(): void
+    {
+        $user = new User();
+        $user->id = 900003;
+        $user->nama_lengkap = 'Admin Uji';
+        $user->role = 'Admin';
+
+        $this->actingAs($user)
+            ->post('/logout')
+            ->assertRedirect('/login')
+            ->assertHeader('Cache-Control', 'no-store, private');
+
+        $this->get('/admin/dashboard')
+            ->assertRedirect('/login');
+    }
 }
