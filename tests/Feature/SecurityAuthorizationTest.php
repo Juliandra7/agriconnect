@@ -59,7 +59,7 @@ class SecurityAuthorizationTest extends TestCase
 
         $this->actingAs($user)
             ->post('/logout')
-            ->assertRedirect('/login')
+            ->assertRedirect('/')
             ->assertHeader('Cache-Control', 'no-store, private');
 
         $this->get('/admin/dashboard')
