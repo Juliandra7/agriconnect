@@ -116,7 +116,7 @@ class AuthController extends Controller
         // 3. Buat ulang token CSRF baru untuk keamanan sesi berikutnya
         $request->session()->regenerateToken();
 
-        // 4. Alihkan pengguna kembali ke halaman login dengan flash message sukses
-        return redirect('/login')->with('sukses', '👋 Anda telah berhasil keluar dari sistem.');
+        // 4. Alihkan pengguna ke halaman utama publik dengan flash message sukses
+        return redirect('/')->with('sukses', '👋 Anda telah berhasil keluar dari sistem.');
     }
 }
